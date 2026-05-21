@@ -5,6 +5,9 @@ Este proyecto es una plataforma web didáctica construida con Laravel. Su objeti
 
 **Autor(a):** Javiera Belén Rail Astudillo
 
+### Interfaz Principal de la Guía
+![Pantalla de Inicio de la Plataforma](docs/11-captura_home.png)
+
 ## 2. Requisitos Previos
 Para ejecutar este proyecto en un entorno local, se requiere:
 * PHP >= 8.2
@@ -40,29 +43,56 @@ El archivo `.env` está configurado con `DB_CONNECTION=sqlite`. Al ejecutar el c
 ### NT1: Introducción a Laravel
 * **Prueba:** Interacción con el simulador de comandos Artisan mediante JavaScript.
 * **Resultado:** Se seleccionaron distintos comandos en la vista y el DOM se actualizó correctamente sin recargar la página.
-* ![Evidencia NT1](docs/captura_nt1_1.png)
-* ![Evidencia NT1](docs/captura_nt1_2.png)
+* ![Evidencia NT1](docs/1-Estado-inicial.png)
+* ![Evidencia NT1](docs/2-Interacción.png)
 
 ### NT2: Rutas y Controladores
 * **Prueba:** Envío de formulario POST hacia el controlador simulando un filtro Middleware.
 * **Resultado:** Al ingresar credenciales inválidas se bloqueó el acceso (retornando un error en la sesión). Al ingresar la clave correcta ("laravel"), el controlador permitió el flujo y retornó un mensaje de éxito.
-* ![Evidencia NT2](docs/captura_nt2_error.png)
-* ![Evidencia NT2](docs/captura_nt2_exito.png)
+* ![Evidencia NT2](docs/3-Filtro-rechazado.png)
+* ![Evidencia NT2](docs/4-Filtro-aceptado.png)
 
 ### NT3: Vistas y Blade Templates
 * **Prueba:** Renderizado dinámico de un arreglo de datos e inyección de clases CSS en el layout base.
 * **Resultado:** El Layout procesó correctamente la directiva `@extends` y el menú reconoció la ruta activa. La directiva `@foreach` iteró sobre el arreglo enviado desde el `GuideController`.
-* ![Evidencia NT3](docs/captura_nt3_layout.png)
-* ![Evidencia NT3](docs/captura_nt3_foreach.png)
+* ![Evidencia NT3](docs/5-Layout-maestro.png)
+* ![Evidencia NT3](docs/6-Iteración.png)
 
 ### NT4: Modelos y Bases de Datos (Eloquent)
 * **Prueba:** Ejecución de un CRUD (Create / Read) básico conectado a SQLite.
 * **Resultado:** Se insertó un registro mediante el formulario (protegido por la propiedad `$fillable` del modelo). Tras la redirección, la vista consultó a la base de datos vía `Producto::all()` y dibujó el nuevo elemento en pantalla.
-* ![Evidencia NT4](docs/captura_nt4_vacio.png)
-* ![Evidencia NT4](docs/captura_nt4_lleno.png)
+* ![Evidencia NT4](docs/7-Estado-inicial%20BD.png)
+* ![Evidencia NT4](docs/8-Persistencia-de-datos.png)
+
+### Script SQL Equivalente (Referencia de Migraciones)
+Aunque la base de datos se construye automáticamente mediante `php artisan migrate`, a continuación se presenta el DDL (Data Definition Language) equivalente generado por el motor para las tablas utilizadas en los ejemplos prácticos:
+
+```sql
+-- Tabla para el CRUD del NT4
+CREATE TABLE productos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre VARCHAR(255) NOT NULL,
+    descripcion TEXT,
+    precio INTEGER NOT NULL,
+    created_at DATETIME,
+    updated_at DATETIME
+);
+
+-- Tabla para la validación estricta del NT5
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    email_verified_at DATETIME,
+    password VARCHAR(255) NOT NULL,
+    remember_token VARCHAR(100),
+    created_at DATETIME,
+    updated_at DATETIME
+);
+```
 
 ### NT5: Formularios y Validaciones
 * **Prueba:** Validación estricta de datos utilizando una clase `FormRequest`.
 * **Resultado:** Al intentar enviar datos vacíos o incorrectos, el framework abortó la petición y dibujó los mensajes de error bajo cada input. Al enviar datos correctos (contraseñas coincidentes y más de 6 caracteres), el usuario fue persistido exitosamente en la tabla `users` con su contraseña encriptada.
-* ![Evidencia NT5](docs/captura_nt5_error.png)
-* ![Evidencia NT5](docs/captura_nt5_exito.png)
+* ![Evidencia NT5](docs/9-Validación-estricta-fallida.png)
+* ![Evidencia NT5](docs/10-Registro-exitoso.png)Registro exitoso
